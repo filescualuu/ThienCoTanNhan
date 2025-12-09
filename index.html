@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Lưu - Thiên Cơ Tán Nhân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-gold: #fbbf24;
+        --color-gold-dim: #b45309;
+        --color-bg-dark: #020617;
+        --glass-bg: rgba(10, 15, 30, 0.65);
+        --glass-border: rgba(251, 191, 36, 0.2);
+      }
+      
+      body {
+        font-family: 'Cormorant Garamond', serif;
+        background-color: var(--color-bg-dark);
+        color: #fef3c7;
+        overflow-x: hidden;
+      }
+
+      .font-cinzel-dec { font-family: 'Cinzel Decorative', cursive; }
+      .font-marcellus { font-family: 'Marcellus', serif; }
+
+      /* --- MYSTICAL TEXT EFFECT (Gold Gradient) --- */
+      .text-gold-gradient {
+        background: linear-gradient(to bottom, #fef3c7 0%, #fbbf24 40%, #b45309 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 10px rgba(251, 191, 36, 0.2);
+      }
+
+      /* --- MYSTICAL CARD STYLE (Glassmorphism) --- */
+      .mystic-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(251, 191, 36, 0.05);
+      }
+
+      /* --- ANIMATIONS --- */
+      @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @keyframes glow-pulse {
+        0%, 100% { box-shadow: 0 0 10px rgba(251, 191, 36, 0.2); border-color: rgba(251, 191, 36, 0.3); }
+        50% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.5); border-color: rgba(251, 191, 36, 0.8); }
+      }
+
+      .animate-spin-slow { animation: spin-slow 60s linear infinite; }
+      .animate-spin-slower { animation: spin-slow 120s linear infinite reverse; }
+      .animate-float { animation: float 6s ease-in-out infinite; }
+      .animate-glow { animation: glow-pulse 3s infinite; }
+
+      /* --- CUSTOM SCROLLBAR --- */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0f172a; }
+      ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #78350f, #f59e0b); border-radius: 3px; }
+
+      /* --- MARKDOWN STYLES --- */
+      .markdown-content h2 {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 1.8rem;
+        text-align: center;
+        margin: 2rem 0 1.5rem 0;
+        background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), transparent);
+        padding: 0.5rem;
+        border-top: 1px solid rgba(251, 191, 36, 0.3);
+        border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+        color: #fbbf24;
+        text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+      }
+      
+      .markdown-content strong { color: #fcd34d; font-weight: 700; }
+      .markdown-content ul { list-style: none; padding-left: 0; }
+      .markdown-content li { position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; }
+      .markdown-content li::before { content: "✦"; position: absolute; left: 0; color: #d97706; }
+      
+      .markdown-content blockquote {
+        border-left: 2px solid #d97706;
+        background: linear-gradient(to right, rgba(217, 119, 6, 0.1), transparent);
+        padding: 1rem 1.5rem;
+        margin: 1.5rem 0;
+        font-style: italic;
+        color: #fdba74;
+      }
+
+      .reveal-text { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+      @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "html2canvas": "https://esm.sh/html2canvas@1.4.1",
+    "jspdf": "https://esm.sh/jspdf@2.5.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
